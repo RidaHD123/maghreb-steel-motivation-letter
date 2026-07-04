@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rida Hamada — Automation & Reliability Engineer</title>
+<meta name="description" content="Rida Hamada — IHK-Fosa certified automation technician. Strategic application to Maghreb Steel. Available in Arabic, French, English, German, Norwegian, Dutch and Spanish.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#12151a;
+  --bg-2:#0c0e11;
+  --panel:#1b2027;
+  --panel-2:#212831;
+  --line:#2b3340;
+  --amber:#f2a93b;
+  --amber-dim:#7a5b26;
+  --teal:#4fd1c5;
+  --text:#ece9e2;
+  --text-dim:#98a1ad;
+  --text-faint:#5b6472;
+  --danger:#e2624f;
+  --radius:2px;
+  --serif-display:'Big Shoulders', sans-serif;
+  --sans:'IBM Plex Sans', sans-serif;
+  --sans-ar:'IBM Plex Sans Arabic','IBM Plex Sans', sans-serif;
+  --mono:'IBM Plex Mono', monospace;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  background-image:
+    radial-gradient(1200px 600px at 85% -10%, rgba(242,169,59,0.07), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgba(79,209,197,0.05), transparent 55%);
+  color:var(--text);
+  font-family:var(--sans);
+  line-height:1.6;
+  min-height:100vh;
+}
+html[dir="rtl"] body{ font-family:var(--sans-ar); }
+
+/* ---------- topbar / language switcher ---------- */
+.topbar{
+  position:sticky; top:0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:12px; padding:14px 20px;
+  background:rgba(12,14,17,0.88);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  flex-wrap:wrap;
+}
+.brand{
+  display:flex; align-items:center; gap:10px;
+  font-family:var(--mono); font-size:12px; letter-spacing:.08em;
+  color:var(--text-dim); text-transform:uppercase;
+}
+.brand .dot{ width:8px; height:8px; border-radius:50%; background:var(--amber); box-shadow:0 0 8px var(--amber); animation:pulse 2.4s ease-in-out infinite; }
+@keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:.35;} }
+.langbar{ display:flex; flex-wrap:wrap; gap:6px; }
+.langbtn{
+  font-family:var(--mono); font-size:11px; letter-spacing:.04em;
+  padding:7px 10px; background:var(--panel); color:var(--text-dim);
+  border:1px solid var(--line); border-radius:var(--radius);
+  cursor:pointer; transition:all .15s ease;
+}
+.langbtn:hover{ color:var(--text); border-color:var(--amber-dim); }
+.langbtn.active{ background:var(--amber); color:#1a1305; border-color:var(--amber); font-weight:600; }
+
+/* ---------- nav ---------- */
+.subnav{
+  display:flex; gap:22px; padding:10px 20px; overflow-x:auto;
+  border-bottom:1px solid var(--line); font-family:var(--mono); font-size:11px;
+  letter-spacing:.06em; text-transform:uppercase; color:var(--text-faint);
+}
+.subnav a{ color:inherit; text-decoration:none; white-space:nowrap; transition:color .15s ease; }
+.subnav a:hover{ color:var(--teal); }
+
+main{ max-width:980px; margin:0 auto; padding:0 20px; }
+
+/* ---------- hero ---------- */
+.hero{
+  display:grid; grid-template-columns:1.3fr 1fr; gap:40px;
+  align-items:center; padding:64px 0 56px; border-bottom:1px solid var(--line);
+}
+@media (max-width:760px){ .hero{ grid-template-columns:1fr; padding:40px 0; } }
+.eyebrow{
+  font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--amber); margin-bottom:14px; display:flex; align-items:center; gap:8px;
+}
+.eyebrow::before{ content:''; width:22px; height:1px; background:var(--amber); }
+h1.name{
+  font-family:var(--serif-display); font-weight:800; letter-spacing:.01em;
+  font-size:clamp(46px,7vw,84px); line-height:.92; text-transform:uppercase;
+  color:var(--text); margin-bottom:14px;
+}
+.subtitle{ font-size:17px; color:var(--text-dim); margin-bottom:16px; max-width:52ch; }
+.tagline{ font-size:15px; color:var(--teal); font-style:italic; margin-bottom:22px; }
+html[dir="rtl"] .tagline{ font-style:normal; }
+.meta-row{
+  display:flex; flex-wrap:wrap; gap:14px; font-family:var(--mono); font-size:12.5px; color:var(--text-faint);
+}
+.meta-row span{ display:flex; align-items:center; gap:6px; }
+.meta-row a{ color:var(--text-faint); text-decoration:none; border-bottom:1px dashed var(--text-faint); }
+.meta-row a:hover{ color:var(--teal); border-color:var(--teal); }
+
+/* ---------- gauge ---------- */
+.gaugewrap{ display:flex; justify-content:center; }
+.gauge-card{
+  background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+  padding:20px 22px 16px; width:100%; max-width:280px;
+}
+.gauge-label{ font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--text-faint); display:flex; justify-content:space-between; margin-bottom:8px; }
+.gauge-label b{ color:var(--teal); font-weight:500; }
+#needle{ transform-origin:100px 100px; animation:sweep 2.6s cubic-bezier(.2,.9,.25,1) forwards; }
+@keyframes sweep{ from{ transform:rotate(-90deg); } to{ transform:rotate(69deg); } }
+.readout{ display:flex; justify-content:space-between; margin-top:10px; padding-top:10px; border-top:1px solid var(--line); }
+.readout div{ text-align:center; flex:1; }
+.readout .val{ font-family:var(--mono); font-size:15px; color:var(--amber); font-weight:600; }
+.readout .lab{ font-family:var(--mono); font-size:9px; color:var(--text-faint); text-transform:uppercase; letter-spacing:.06em; margin-top:2px; }
+
+/* ---------- section shell ---------- */
+section{ padding:56px 0; border-bottom:1px solid var(--line); }
+.sec-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:28px; }
+.sec-num{ font-family:var(--mono); color:var(--amber-dim); font-size:13px; }
+h2{ font-family:var(--serif-display); font-weight:700; text-transform:uppercase; font-size:clamp(26px,4vw,38px); letter-spacing:.01em; }
+p{ color:var(--text-dim); font-size:15.5px; max-width:70ch; }
+p + p{ margin-top:12px; }
+h3.who{ font-family:var(--mono); font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--teal); margin:22px 0 8px; }
+
+/* ---------- pillars ---------- */
+.pillars{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:8px; }
+@media (max-width:700px){ .pillars{ grid-template-columns:1fr; } }
+.pillar{
+  background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+  padding:22px 22px 20px; position:relative; overflow:hidden;
+}
+.pillar::before{
+  content:attr(data-n); position:absolute; top:-6px; inset-inline-end:8px;
+  font-family:var(--serif-display); font-size:74px; font-weight:800; color:var(--panel-2); z-index:0;
+}
+.pillar-inner{ position:relative; z-index:1; }
+.pillar h4{ font-size:16.5px; font-weight:600; margin-bottom:9px; line-height:1.35; padding-inline-end:36px; }
+.pillar p{ font-size:14px; color:var(--text-dim); }
+.roles{ margin-top:13px; display:flex; flex-wrap:wrap; gap:6px; }
+.roles span{
+  font-family:var(--mono); font-size:10.5px; padding:4px 8px; border:1px solid var(--line);
+  border-radius:var(--radius); color:var(--text-faint); background:var(--bg-2);
+}
+
+/* ---------- stats ---------- */
+.stat-grid{ display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-top:8px; }
+@media (max-width:760px){ .stat-grid{ grid-template-columns:repeat(2,1fr); } }
+.stat{ background:var(--panel-2); border:1px solid var(--line); padding:16px 12px; text-align:center; border-radius:var(--radius); }
+.stat .big{ font-family:var(--serif-display); font-size:26px; color:var(--amber); font-weight:700; }
+.stat .lab{ font-family:var(--mono); font-size:10px; color:var(--text-faint); margin-top:6px; text-transform:uppercase; letter-spacing:.04em; line-height:1.4; }
+
+/* ---------- timeline ---------- */
+.timeline{ margin-top:8px; display:flex; flex-direction:column; gap:0; }
+.tl-row{ display:grid; grid-template-columns:110px 1fr; gap:20px; padding:18px 0; border-top:1px solid var(--line); }
+.tl-row:first-child{ border-top:none; }
+@media (max-width:600px){ .tl-row{ grid-template-columns:1fr; gap:6px; } }
+.tl-month{ font-family:var(--mono); color:var(--teal); font-size:12px; letter-spacing:.06em; text-transform:uppercase; }
+.tl-text{ font-size:14.5px; color:var(--text-dim); }
+
+/* ---------- closing ---------- */
+.closing p{ font-size:16px; color:var(--text); max-width:74ch; }
+.closing p + p{ margin-top:14px; }
+.closing .em{ color:var(--amber); font-weight:600; }
+
+/* ---------- footer ---------- */
+footer{ padding:44px 0 60px; }
+.sig{ font-family:var(--serif-display); font-size:30px; text-transform:uppercase; color:var(--text); margin-bottom:18px; }
+.foot-grid{ display:grid; grid-template-columns:1fr 1fr; gap:30px; }
+@media (max-width:700px){ .foot-grid{ grid-template-columns:1fr; } }
+.foot-block h5{ font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--text-faint); margin-bottom:10px; }
+.foot-roles{ display:flex; flex-wrap:wrap; gap:6px; }
+.foot-roles span{ font-family:var(--mono); font-size:10.5px; padding:4px 8px; border:1px solid var(--line); border-radius:var(--radius); color:var(--text-dim); }
+.foot-contact{ font-family:var(--mono); font-size:13px; color:var(--text-dim); display:flex; flex-direction:column; gap:6px; }
+.foot-contact a{ color:var(--text-dim); text-decoration:none; border-bottom:1px dashed var(--text-faint); }
+.foot-contact a:hover{ color:var(--teal); }
+.enc{ margin-top:16px; font-size:12.5px; color:var(--text-faint); }
+
+.lang-block{ display:none; }
+.lang-block.active{ display:block; }
+
+@media (prefers-reduced-motion: reduce){
+  #needle{ animation:none; transform:rotate(69deg); }
+  .brand .dot{ animation:none; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><span class="dot"></span> RIDA HAMADA · OT/IT/MGMT</div>
+  <div class="langbar" id="langbar">
+    <button class="langbtn" data-lang="ar">العربية</button>
+    <button class="langbtn" data-lang="fr">Français</button>
+    <button class="langbtn" data-lang="en">English</button>
+    <button class="langbtn" data-lang="de">Deutsch</button>
+    <button class="langbtn" data-lang="no">Norsk</button>
+    <button class="langbtn" data-lang="nl">Nederlands</button>
+    <button class="langbtn" data-lang="es">Español</button>
+  </div>
+</div>
+
+<nav class="subnav" id="subnav"></nav>
+
+<main>
+  <section class="hero">
+    <div>
+      <div id="hero-text"></div>
+    </div>
+    <div class="gaugewrap">
+      <div class="gauge-card">
+        <div class="gauge-label"><span>HART</span><b>RELIABILITY</b></div>
+        <svg viewBox="0 0 200 120" width="100%">
+          <path d="M20,100 A80,80 0 0 1 180,100" fill="none" stroke="#2b3340" stroke-width="10" stroke-linecap="round"/>
+          <path d="M20,100 A80,80 0 0 1 180,100" fill="none" stroke="#f2a93b" stroke-width="10" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="15"/>
+          <line id="needle" x1="100" y1="100" x2="100" y2="30" stroke="#4fd1c5" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="100" cy="100" r="6" fill="#ece9e2"/>
+        </svg>
+        <div class="readout">
+          <div><div class="val">98%</div><div class="lab">HART</div></div>
+          <div><div class="val">99%</div><div class="lab">Uptime</div></div>
+          <div><div class="val">100%</div><div class="lab">VDE</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-profile">
+    <div class="sec-head"><span class="sec-num">01</span><h2 id="h-profile"></h2></div>
+    <div id="profile-text"></div>
+  </section>
+
+  <section id="sec-pillars">
+    <div class="sec-head"><span class="sec-num">02</span><h2 id="h-pillars"></h2></div>
+    <div class="pillars" id="pillars"></div>
+  </section>
+
+  <section id="sec-why">
+    <div class="sec-head"><span class="sec-num">03</span><h2 id="h-why"></h2></div>
+    <div id="why-text"></div>
+    <div class="stat-grid" id="stats"></div>
+  </section>
+
+  <section id="sec-plan">
+    <div class="sec-head"><span class="sec-num">04</span><h2 id="h-plan"></h2></div>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <section class="closing" id="sec-closing">
+    <div class="sec-head"><span class="sec-num">05</span><h2 id="h-closing"></h2></div>
+    <div id="closing-text"></div>
+  </section>
+
+  <footer>
+    <div class="sig">Rida Hamada</div>
+    <div class="foot-grid">
+      <div class="foot-block">
+        <h5 id="h-roles"></h5>
+        <div class="foot-roles" id="foot-roles"></div>
+        <div class="enc" id="enc"></div>
+      </div>
+      <div class="foot-block">
+        <h5 id="h-contact"></h5>
+        <div class="foot-contact">
+          <span>Casablanca, Maroc</span>
+          <span>+212 653 245 840</span>
+          <a href="mailto:Hamada.rida.321@outlook.com">Hamada.rida.321@outlook.com</a>
+          <a href="https://linkedin.com/in/hamada-rida-pmp®-pspo®-open-to-work" target="_blank" rel="noopener">linkedin.com/in/hamada-rida</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script>
+const NAV = {
+  ar:["الملف","نقاط القوة","لماذا","خطة 90 يومًا","الخاتمة"],
+  fr:["Profil","Compétences","Pourquoi","Plan 90j","Conclusion"],
+  en:["Profile","Strengths","Why","90-Day Plan","Closing"],
+  de:["Profil","Stärken","Warum","90-Tage-Plan","Fazit"],
+  no:["Profil","Styrker","Hvorfor","90-dagersplan","Avslutning"],
+  nl:["Profiel","Sterktes","Waarom","90-dagenplan","Besluit"],
+  es:["Perfil","Fortalezas","Por qué","Plan 90 días","Cierre"]
+};
+const ANCHORS = ["#sec-profile","#sec-pillars","#sec-why","#sec-plan","#sec-closing"];
+
+const DATA = {
+fr:{
+  dir:"ltr",
+  eyebrow:"Candidature — Maghreb Steel",
+  subtitle:"Technicien Électronicien pour la Technologie d'Automatisation — Certifié IHK-Fosa Nuremberg",
+  tagline:"Un profil hybride OT / IT / Management, forgé pour l'industrie 4.0.",
+  hProfile:"Candidature stratégique",
+  profile:["Maghreb Steel n'est pas qu'un producteur d'acier. C'est le moteur de l'industrialisation du Maroc. Votre aciérie électrique alimentée à 57% par l'éolien, votre empreinte carbone dix fois inférieure aux hauts fourneaux, et votre ambition de construire les infrastructures modernes du Royaume représentent exactement le modèle d'excellence industrielle auquel je veux contribuer."],
+  who:"Qui suis-je ?",
+  whoText:"Un profil hybride OT / IT / Management, forgé pour l'industrie 4.0, capable de servir simultanément vos postes en production, fiabilité, qualité, cybersécurité et transformation digitale.",
+  hPillars:"Quatre compétences, treize postes",
+  pillars:[
+    {t:"L'automaticien certifié au cœur de la production", d:"Certifié IHK-Fosa (Chambre de Nuremberg) Elektroniker für Automatisierungstechnik, expérience terrain chez OCP, TAQA Maroc, STMicroelectronics et SNEP. Chez ACTEMIUM Jorf Lasfar : mise en service de centrales de cogénération, systèmes 400V–6,6kV, tests d'injection MT 1–36kV. Résultats : 100% de conformité VDE, +10% d'efficacité opérationnelle, 98% de fiabilité HART.", roles:["Automaticien","Ingénieur Informatique Industrielle","Ingénieur Production","Responsable Maintenance Mécanique"]},
+    {t:"Le pilote de salle de contrôle obsédé par la fiabilité", d:"Technicien en salle de contrôle chez Univers Acier : pilotage DCS/IHM 24h/24 sur ligne de production acier, -25% de temps de réponse aux alertes, 99% de disponibilité équipements. Chez ACTEMIUM, mes inspections P&ID/PFD ont réduit les arrêts de 15%.", roles:["Ingénieur Fiabilité","Superviseur Process","Manager Process","Responsable Production"]},
+    {t:"Le manager Risk & Qualité aligné sur vos normes", d:"Objectif : EFQM, CMMI niveau 5, IEC 62443. Certifié Microsoft Azure Security et Cisco Cybersécurité, maîtrise PowerShell et filtrage DNS Cloudflare (-90% de menaces). Engagement : certification Inspecteur Qualité Soudage Niveau 2 dans les 3 mois.", roles:["Manager Risk Management","Ingénieur Qualité","Chargé Sûreté","Inspecteur Qualité Soudage N2"]},
+    {t:"Le chef de projet digital avec vision stratégique", d:"Admis au MSc Management Global (Robert Kennedy College, Zurich). Développeur d'applications IA pour la formation en instrumentation industrielle, utilisateur avancé de Microsoft Copilot (+85% de gain d'efficacité).", roles:["Chef de Projets ERP","Manager Process"]}
+  ],
+  hWhy:"Pourquoi Maghreb Steel",
+  why:["Parce que vous recyclez 420 892 tonnes de ferraille par an. Parce que vous êtes parmi les producteurs d'acier plat à l'empreinte carbone la plus faible au monde. Parce que vous avez fait le choix de l'éolien. Mon parcours suit la même logique : performance, durabilité, innovation."],
+  stats:[["420 892 t","ferraille recyclée / an"],["57%","électricité éolienne"],["10×","empreinte carbone plus faible"],["4 ans","expérience terrain"],["10","certifications internationales"]],
+  hPlan:"Ce que je propose dans les 90 premiers jours",
+  plan:[["Mois 1","Audit des arrêts non planifiés et cartographie des risques OT / cybersécurité sur les lignes DRI, laminoir à chaud et galvanisation."],["Mois 2","Déploiement d'un plan de fiabilité ciblé (-15% d'arrêts) et PoC IA pour la détection de défauts qualité en temps réel."],["Mois 3","Formation de deux équipes postées aux bonnes pratiques IEC 62443 et optimisation des IHM pour réduire la charge cognitive des opérateurs."]],
+  hClosing:"Je ne cherche pas un poste",
+  closing:["J'ai 26 ans, 4 ans d'expérience terrain, 10 certifications internationales et une reconnaissance IHK allemande obtenue après 2 ans de négociation avec les autorités. Je ne suis pas un jeune diplômé : je suis un professionnel certifié Europe, prêt à prendre le relais là où d'autres se sont arrêtés.","Dans l'acier, chaque seconde d'arrêt coûte des milliers de dirhams. Chaque défaut qualité coûte un client. Chaque faille cyber coûte une réputation. Je viens chez vous pour que cela n'arrive pas.","<span class='em'>L'acier durable a besoin d'hommes durables. Je suis prêt.</span>"],
+  hRoles:"13 postes visés",
+  roles:["Ingénieur Fiabilité","Responsable Production","Manager Process","Responsable Maintenance Mécanique","Manager Risk Management","Automaticien","Superviseur Process","Ingénieur Qualité","Inspecteur Qualité Soudage N2","Ingénieur Informatique Industrielle","Chef de Projets ERP","Chargé Sûreté","Ingénieur Production"],
+  enc:"P.J. : CV + Certificats IHK-Fosa + Azure + Cisco + Attestation MSc Management Global",
+  hContact:"Contact"
+},
+en:{
+  dir:"ltr",
+  eyebrow:"Application — Maghreb Steel",
+  subtitle:"Automation Electronics Technician — IHK-Fosa Nuremberg Certified",
+  tagline:"A hybrid OT / IT / Management profile, built for Industry 4.0.",
+  hProfile:"A strategic application",
+  profile:["Maghreb Steel is not just a steel producer. It is the engine of Morocco's industrialization. Your electric steel mill, powered 57% by wind, your carbon footprint ten times lower than blast furnaces, and your ambition to build the Kingdom's modern infrastructure are exactly the model of industrial excellence I want to contribute to."],
+  who:"Who am I?",
+  whoText:"A hybrid OT / IT / Management profile, built for Industry 4.0, able to cover production, reliability, quality, cybersecurity and digital transformation roles at once.",
+  hPillars:"Four strengths, thirteen roles",
+  pillars:[
+    {t:"The certified automation technician at the heart of production", d:"IHK-Fosa certified (Nuremberg Chamber) Elektroniker für Automatisierungstechnik, with field experience at OCP, TAQA Maroc, STMicroelectronics and SNEP. At ACTEMIUM Jorf Lasfar: commissioning of cogeneration plants, 400V–6.6kV systems, MV injection testing 1–36kV. Results: 100% VDE compliance, +10% operational efficiency, 98% HART reliability.", roles:["Automation Technician","Industrial IT Engineer","Production Engineer","Mechanical Maintenance Manager"]},
+    {t:"The control-room operator obsessed with reliability", d:"Control room technician at Univers Acier: 24/7 DCS/HMI operation on a steel production line, -25% alarm response time, 99% equipment availability. At ACTEMIUM, my P&ID/PFD inspections cut downtime by 15%.", roles:["Reliability Engineer","Process Supervisor","Process Manager","Production Manager"]},
+    {t:"The risk & quality manager aligned with your standards", d:"Target: EFQM, CMMI level 5, IEC 62443. Certified in Microsoft Azure Security and Cisco Cybersecurity, proficient in PowerShell and Cloudflare DNS filtering (-90% threats). Commitment: Level 2 Welding Quality Inspector certification within 3 months.", roles:["Risk Management Manager","Quality Engineer","Safety Officer","Level 2 Welding Quality Inspector"]},
+    {t:"The digital project lead with strategic vision", d:"Admitted to the MSc in Global Management (Robert Kennedy College, Zurich). Developer of AI applications for industrial instrumentation training, power user of Microsoft Copilot (+85% efficiency gain).", roles:["ERP Project Lead","Process Manager"]}
+  ],
+  hWhy:"Why Maghreb Steel",
+  why:["Because you recycle 420,892 tonnes of scrap steel a year. Because you are among the flat-steel producers with the lowest carbon footprint in the world. Because you chose wind power. My path follows the same logic: performance, sustainability, innovation."],
+  stats:[["420,892 t","scrap recycled / year"],["57%","wind-powered electricity"],["10×","lower carbon footprint"],["4 yrs","field experience"],["10","international certifications"]],
+  hPlan:"What I offer in the first 90 days",
+  plan:[["Month 1","Audit of unplanned downtime and OT / cybersecurity risk mapping on the DRI, hot-rolling and galvanizing lines."],["Month 2","Deployment of a targeted reliability plan (-15% downtime) and an AI proof of concept for real-time quality defect detection."],["Month 3","Training two shift teams in IEC 62443 best practices and HMI optimization to reduce operator cognitive load."]],
+  hClosing:"I am not looking for a job",
+  closing:["I am 26 years old, with 4 years of field experience, 10 international certifications, and German IHK recognition earned after 2 years of negotiation with the authorities. I am not a fresh graduate: I am a European-certified professional, ready to take over where others stopped.","In steel, every second of downtime costs thousands of dirhams. Every quality defect costs a customer. Every cyber breach costs a reputation. I am here so that doesn't happen.","<span class='em'>Sustainable steel needs sustainable people. I am ready.</span>"],
+  hRoles:"13 target roles",
+  roles:["Reliability Engineer","Production Manager","Process Manager","Mechanical Maintenance Manager","Risk Management Manager","Automation Technician","Process Supervisor","Quality Engineer","Level 2 Welding Quality Inspector","Industrial IT Engineer","ERP Project Lead","Safety Officer","Production Engineer"],
+  enc:"Enclosed: CV + IHK-Fosa Certificates + Azure + Cisco + MSc Global Management Attestation",
+  hContact:"Contact"
+},
+de:{
+  dir:"ltr",
+  eyebrow:"Bewerbung — Maghreb Steel",
+  subtitle:"Elektroniker für Automatisierungstechnik — IHK-Fosa Nürnberg zertifiziert",
+  tagline:"Ein hybrides OT-/IT-/Management-Profil für die Industrie 4.0.",
+  hProfile:"Eine strategische Bewerbung",
+  profile:["Maghreb Steel ist nicht nur ein Stahlproduzent. Es ist der Motor der Industrialisierung Marokkos. Ihr Elektrostahlwerk, zu 57% mit Windenergie betrieben, Ihr CO2-Fußabdruck, der zehnmal niedriger ist als bei Hochöfen, und Ihr Anspruch, die moderne Infrastruktur des Königreichs zu bauen, entsprechen genau dem industriellen Exzellenzmodell, zu dem ich beitragen möchte."],
+  who:"Wer bin ich?",
+  whoText:"Ein hybrides OT-/IT-/Management-Profil für die Industrie 4.0, das gleichzeitig Aufgaben in Produktion, Zuverlässigkeit, Qualität, Cybersicherheit und digitaler Transformation übernehmen kann.",
+  hPillars:"Vier Stärken, dreizehn Positionen",
+  pillars:[
+    {t:"Der zertifizierte Automatisierungstechniker im Zentrum der Produktion", d:"IHK-Fosa-zertifizierter Elektroniker für Automatisierungstechnik (Kammer Nürnberg), mit Praxiserfahrung bei OCP, TAQA Maroc, STMicroelectronics und SNEP. Bei ACTEMIUM Jorf Lasfar: Inbetriebnahme von Kraft-Wärme-Kopplungsanlagen, Systeme 400V–6,6kV, MS-Prüfungen 1–36kV. Ergebnisse: 100% VDE-Konformität, +10% operative Effizienz, 98% HART-Zuverlässigkeit.", roles:["Automatisierungstechniker","Ingenieur für industrielle IT","Produktionsingenieur","Leiter mechanische Instandhaltung"]},
+    {t:"Der Leitstand-Operator mit Fokus auf Zuverlässigkeit", d:"Leitstandtechniker bei Univers Acier: 24/7-Betrieb von DCS/HMI an einer Stahlproduktionslinie, -25% Reaktionszeit bei Alarmen, 99% Anlagenverfügbarkeit. Bei ACTEMIUM senkten meine P&ID-/PFD-Inspektionen die Stillstandszeiten um 15%.", roles:["Zuverlässigkeitsingenieur","Prozessaufseher","Prozessmanager","Produktionsleiter"]},
+    {t:"Der Risk- & Qualitätsmanager im Einklang mit Ihren Standards", d:"Ziel: EFQM, CMMI Stufe 5, IEC 62443. Zertifiziert in Microsoft Azure Security und Cisco Cybersecurity, versiert in PowerShell und Cloudflare-DNS-Filterung (-90% Bedrohungen). Verpflichtung: Zertifizierung zum Schweißfachinspektor Stufe 2 innerhalb von 3 Monaten.", roles:["Risk-Management-Manager","Qualitätsingenieur","Sicherheitsbeauftragter","Schweißfachinspektor Stufe 2"]},
+    {t:"Der digitale Projektleiter mit strategischer Vision", d:"Zugelassen zum MSc Global Management (Robert Kennedy College, Zürich). Entwickler von KI-Anwendungen für Schulungen in industrieller Instrumentierung, versierter Microsoft-Copilot-Nutzer (+85% Effizienzgewinn).", roles:["ERP-Projektleiter","Prozessmanager"]}
+  ],
+  hWhy:"Warum Maghreb Steel",
+  why:["Weil Sie jährlich 420.892 Tonnen Schrott recyceln. Weil Sie zu den Flachstahlproduzenten mit dem weltweit niedrigsten CO2-Fußabdruck gehören. Weil Sie sich für Windenergie entschieden haben. Mein Werdegang folgt derselben Logik: Leistung, Nachhaltigkeit, Innovation."],
+  stats:[["420.892 t","recycelter Schrott / Jahr"],["57%","Windstrom"],["10×","niedrigerer CO2-Fußabdruck"],["4 Jahre","Praxiserfahrung"],["10","internationale Zertifizierungen"]],
+  hPlan:"Was ich in den ersten 90 Tagen anbiete",
+  plan:[["Monat 1","Audit ungeplanter Stillstände und OT-/Cybersicherheits-Risikokartierung an den Linien DRI, Warmwalzwerk und Galvanisierung."],["Monat 2","Umsetzung eines gezielten Zuverlässigkeitsplans (-15% Stillstände) und KI-Proof-of-Concept zur Echtzeit-Erkennung von Qualitätsfehlern."],["Monat 3","Schulung von zwei Schichtteams in IEC-62443-Best-Practices und HMI-Optimierung zur Reduzierung der kognitiven Belastung der Bediener."]],
+  hClosing:"Ich suche keine Stelle",
+  closing:["Ich bin 26 Jahre alt, habe 4 Jahre Praxiserfahrung, 10 internationale Zertifizierungen und eine deutsche IHK-Anerkennung, die ich nach 2 Jahren Verhandlung mit den Behörden erhalten habe. Ich bin kein Berufseinsteiger: Ich bin ein europäisch zertifizierter Fachmann, bereit, dort weiterzumachen, wo andere aufgehört haben.","In der Stahlindustrie kostet jede Sekunde Stillstand Tausende Dirham. Jeder Qualitätsfehler kostet einen Kunden. Jede Cyberlücke kostet den Ruf. Ich komme zu Ihnen, damit das nicht passiert.","<span class='em'>Nachhaltiger Stahl braucht nachhaltige Menschen. Ich bin bereit.</span>"],
+  hRoles:"13 Zielpositionen",
+  roles:["Zuverlässigkeitsingenieur","Produktionsleiter","Prozessmanager","Leiter mechanische Instandhaltung","Risk-Management-Manager","Automatisierungstechniker","Prozessaufseher","Qualitätsingenieur","Schweißfachinspektor Stufe 2","Ingenieur für industrielle IT","ERP-Projektleiter","Sicherheitsbeauftragter","Produktionsingenieur"],
+  enc:"Anlagen: Lebenslauf + IHK-Fosa-Zertifikate + Azure + Cisco + MSc-Bescheinigung Global Management",
+  hContact:"Kontakt"
+},
+no:{
+  dir:"ltr",
+  eyebrow:"Søknad — Maghreb Steel",
+  subtitle:"Automasjonstekniker — IHK-Fosa Nürnberg-sertifisert",
+  tagline:"En hybrid OT-/IT-/ledelsesprofil bygget for industri 4.0.",
+  hProfile:"En strategisk søknad",
+  profile:["Maghreb Steel er ikke bare en stålprodusent. Det er motoren i Marokkos industrialisering. Elektrostålverket deres, drevet 57% av vindkraft, karbonavtrykket som er ti ganger lavere enn masovner, og ambisjonen om å bygge kongerikets moderne infrastruktur, er nøyaktig den industrielle standarden jeg ønsker å bidra til."],
+  who:"Hvem er jeg?",
+  whoText:"En hybrid OT-/IT-/ledelsesprofil bygget for industri 4.0, i stand til å dekke roller innen produksjon, pålitelighet, kvalitet, cybersikkerhet og digital transformasjon samtidig.",
+  hPillars:"Fire styrker, tretten roller",
+  pillars:[
+    {t:"Den sertifiserte automasjonsteknikeren i produksjonens kjerne", d:"IHK-Fosa-sertifisert (Nürnberg-kammeret) Elektroniker für Automatisierungstechnik, med erfaring fra OCP, TAQA Maroc, STMicroelectronics og SNEP. Hos ACTEMIUM Jorf Lasfar: idriftsettelse av kraftvarmeverk, 400V–6,6kV-systemer, MS-injeksjonstesting 1–36kV. Resultater: 100% VDE-samsvar, +10% driftseffektivitet, 98% HART-pålitelighet.", roles:["Automasjonstekniker","Ingeniør industriell IT","Produksjonsingeniør","Leder mekanisk vedlikehold"]},
+    {t:"Kontrollromoperatøren med fokus på pålitelighet", d:"Kontrollromtekniker hos Univers Acier: døgnkontinuerlig DCS/HMI-drift på en stållinje, -25% responstid på alarmer, 99% tilgjengelighet på utstyr. Hos ACTEMIUM reduserte mine P&ID/PFD-inspeksjoner nedetid med 15%.", roles:["Pålitelighetsingeniør","Prosessveileder","Prosessleder","Produksjonsleder"]},
+    {t:"Risiko- og kvalitetslederen på linje med deres standarder", d:"Mål: EFQM, CMMI nivå 5, IEC 62443. Sertifisert innen Microsoft Azure Security og Cisco cybersikkerhet, kompetent i PowerShell og Cloudflare DNS-filtrering (-90% trusler). Forpliktelse: sertifisering som sveisekontrollør nivå 2 innen 3 måneder.", roles:["Risikoleder","Kvalitetsingeniør","Sikkerhetsansvarlig","Sveisekontrollør nivå 2"]},
+    {t:"Den digitale prosjektlederen med strategisk visjon", d:"Tatt opp til MSc i Global Management (Robert Kennedy College, Zürich). Utvikler av AI-applikasjoner for opplæring i industriell instrumentering, erfaren bruker av Microsoft Copilot (+85% effektivitetsgevinst).", roles:["ERP-prosjektleder","Prosessleder"]}
+  ],
+  hWhy:"Hvorfor Maghreb Steel",
+  why:["Fordi dere resirkulerer 420 892 tonn skrapjern årlig. Fordi dere er blant flatstålprodusentene med lavest karbonavtrykk i verden. Fordi dere har valgt vindkraft. Min vei følger samme logikk: ytelse, bærekraft, innovasjon."],
+  stats:[["420 892 t","resirkulert skrap / år"],["57%","vindkraftbasert strøm"],["10×","lavere karbonavtrykk"],["4 år","erfaring fra felt"],["10","internasjonale sertifiseringer"]],
+  hPlan:"Hva jeg tilbyr de første 90 dagene",
+  plan:[["Måned 1","Revisjon av ikke-planlagt nedetid og kartlegging av OT-/cybersikkerhetsrisiko på DRI-, varmvalse- og galvaniseringslinjene."],["Måned 2","Innføring av en målrettet pålitelighetsplan (-15% nedetid) og et AI-konseptbevis for sanntids kvalitetsfeildeteksjon."],["Måned 3","Opplæring av to skiftlag i beste praksis for IEC 62443 og HMI-optimalisering for å redusere operatørenes kognitive belastning."]],
+  hClosing:"Jeg søker ikke en jobb",
+  closing:["Jeg er 26 år, har 4 års erfaring fra felt, 10 internasjonale sertifiseringer og tysk IHK-anerkjennelse oppnådd etter 2 års forhandlinger med myndighetene. Jeg er ikke en nyutdannet: jeg er en europeisk sertifisert fagperson, klar til å ta over der andre stoppet.","I stålindustrien koster hvert sekund med nedetid tusenvis av dirham. Hver kvalitetsfeil koster en kunde. Hvert cyberbrudd koster et omdømme. Jeg kommer til dere for at det ikke skal skje.","<span class='em'>Bærekraftig stål trenger bærekraftige mennesker. Jeg er klar.</span>"],
+  hRoles:"13 målroller",
+  roles:["Pålitelighetsingeniør","Produksjonsleder","Prosessleder","Leder mekanisk vedlikehold","Risikoleder","Automasjonstekniker","Prosessveileder","Kvalitetsingeniør","Sveisekontrollør nivå 2","Ingeniør industriell IT","ERP-prosjektleder","Sikkerhetsansvarlig","Produksjonsingeniør"],
+  enc:"Vedlegg: CV + IHK-Fosa-sertifikater + Azure + Cisco + MSc Global Management-attest",
+  hContact:"Kontakt"
+},
+nl:{
+  dir:"ltr",
+  eyebrow:"Sollicitatie — Maghreb Steel",
+  subtitle:"Elektronicatechnicus Automatiseringstechniek — IHK-Fosa Neurenberg gecertificeerd",
+  tagline:"Een hybride OT-/IT-/managementprofiel, gebouwd voor Industrie 4.0.",
+  hProfile:"Een strategische sollicitatie",
+  profile:["Maghreb Steel is niet zomaar een staalproducent. Het is de motor van de industrialisering van Marokko. Uw elektrostaalfabriek, voor 57% aangedreven door windenergie, uw koolstofvoetafdruk die tien keer lager ligt dan bij hoogovens, en uw ambitie om de moderne infrastructuur van het Koninkrijk uit te bouwen: dat is precies het model van industriële uitmuntendheid waaraan ik wil bijdragen."],
+  who:"Wie ben ik?",
+  whoText:"Een hybride OT-/IT-/managementprofiel, gebouwd voor Industrie 4.0, dat tegelijk taken op het vlak van productie, betrouwbaarheid, kwaliteit, cyberveiligheid en digitale transformatie kan opnemen.",
+  hPillars:"Vier sterktes, dertien functies",
+  pillars:[
+    {t:"De gecertificeerde automatiseringstechnicus in het hart van de productie", d:"IHK-Fosa-gecertificeerd (Kamer van Neurenberg) Elektroniker für Automatisierungstechnik, met terreinervaring bij OCP, TAQA Maroc, STMicroelectronics en SNEP. Bij ACTEMIUM Jorf Lasfar: indienststelling van warmtekrachtcentrales, systemen van 400V tot 6,6kV, injectietesten MS 1–36kV. Resultaten: 100% VDE-conformiteit, +10% operationele efficiëntie, 98% HART-betrouwbaarheid.", roles:["Automatiseringstechnicus","Ingenieur industriële IT","Productie-ingenieur","Verantwoordelijke mechanisch onderhoud"]},
+    {t:"De controlekameroperator met een obsessie voor betrouwbaarheid", d:"Controlekamertechnicus bij Univers Acier: 24/7-aansturing van DCS/HMI op een staalproductielijn, -25% responstijd op alarmen, 99% beschikbaarheid van uitrusting. Bij ACTEMIUM verminderden mijn P&ID-/PFD-inspecties de stilstand met 15%.", roles:["Betrouwbaarheidsingenieur","Procesopzichter","Procesmanager","Productieverantwoordelijke"]},
+    {t:"De risk- en kwaliteitsmanager afgestemd op uw normen", d:"Doel: EFQM, CMMI niveau 5, IEC 62443. Gecertificeerd in Microsoft Azure Security en Cisco Cybersecurity, vertrouwd met PowerShell en Cloudflare DNS-filtering (-90% bedreigingen). Engagement: certificering tot laskwaliteitsinspecteur niveau 2 binnen 3 maanden.", roles:["Risk Management Manager","Kwaliteitsingenieur","Veiligheidsverantwoordelijke","Laskwaliteitsinspecteur Niveau 2"]},
+    {t:"De digitale projectleider met strategische visie", d:"Toegelaten tot de MSc Global Management (Robert Kennedy College, Zürich). Ontwikkelaar van AI-toepassingen voor opleidingen in industriële instrumentatie, ervaren gebruiker van Microsoft Copilot (+85% efficiëntiewinst).", roles:["ERP-projectleider","Procesmanager"]}
+  ],
+  hWhy:"Waarom Maghreb Steel",
+  why:["Omdat u jaarlijks 420.892 ton schroot recycleert. Omdat u tot de platstaalproducenten met de laagste koolstofvoetafdruk ter wereld behoort. Omdat u voor windenergie hebt gekozen. Mijn traject volgt dezelfde logica: prestatie, duurzaamheid, innovatie."],
+  stats:[["420.892 t","gerecycleerd schroot / jaar"],["57%","windenergie"],["10×","lagere koolstofvoetafdruk"],["4 jaar","terreinervaring"],["10","internationale certificaten"]],
+  hPlan:"Wat ik voorstel voor de eerste 90 dagen",
+  plan:[["Maand 1","Audit van ongeplande stilstanden en OT-/cyberveiligheidsrisicomapping op de lijnen DRI, warmwalserij en galvanisatie."],["Maand 2","Uitrol van een gericht betrouwbaarheidsplan (-15% stilstand) en een AI-proof-of-concept voor real-time detectie van kwaliteitsdefecten."],["Maand 3","Opleiding van twee ploegenteams in IEC 62443-goede praktijken en HMI-optimalisatie om de cognitieve belasting van operatoren te verminderen."]],
+  hClosing:"Ik zoek geen job",
+  closing:["Ik ben 26 jaar, heb 4 jaar terreinervaring, 10 internationale certificaten en een Duitse IHK-erkenning behaald na 2 jaar onderhandelen met de autoriteiten. Ik ben geen pas afgestudeerde: ik ben een Europees gecertificeerde professional, klaar om over te nemen waar anderen gestopt zijn.","In de staalindustrie kost elke seconde stilstand duizenden dirham. Elk kwaliteitsdefect kost een klant. Elk cyberincident kost een reputatie. Ik kom naar u toe zodat dat niet gebeurt.","<span class='em'>Duurzaam staal heeft duurzame mensen nodig. Ik ben klaar.</span>"],
+  hRoles:"13 doelfuncties",
+  roles:["Betrouwbaarheidsingenieur","Productieverantwoordelijke","Procesmanager","Verantwoordelijke mechanisch onderhoud","Risk Management Manager","Automatiseringstechnicus","Procesopzichter","Kwaliteitsingenieur","Laskwaliteitsinspecteur Niveau 2","Ingenieur industriële IT","ERP-projectleider","Veiligheidsverantwoordelijke","Productie-ingenieur"],
+  enc:"Bijlagen: CV + IHK-Fosa-certificaten + Azure + Cisco + MSc Global Management-attest",
+  hContact:"Contact"
+},
+es:{
+  dir:"ltr",
+  eyebrow:"Candidatura — Maghreb Steel",
+  subtitle:"Técnico Electrónico en Automatización — Certificado IHK-Fosa Núremberg",
+  tagline:"Un perfil híbrido OT / IT / Management, forjado para la Industria 4.0.",
+  hProfile:"Una candidatura estratégica",
+  profile:["Maghreb Steel no es solo un productor de acero. Es el motor de la industrialización de Marruecos. Su acería eléctrica, alimentada en un 57% por energía eólica, su huella de carbono diez veces menor que la de los altos hornos, y su ambición de construir la infraestructura moderna del Reino representan exactamente el modelo de excelencia industrial al que quiero contribuir."],
+  who:"¿Quién soy?",
+  whoText:"Un perfil híbrido OT / IT / Management, forjado para la Industria 4.0, capaz de cubrir a la vez funciones de producción, fiabilidad, calidad, ciberseguridad y transformación digital.",
+  hPillars:"Cuatro fortalezas, trece puestos",
+  pillars:[
+    {t:"El automatizador certificado en el corazón de la producción", d:"Certificado IHK-Fosa (Cámara de Núremberg) como Elektroniker für Automatisierungstechnik, con experiencia en OCP, TAQA Maroc, STMicroelectronics y SNEP. En ACTEMIUM Jorf Lasfar: puesta en marcha de plantas de cogeneración, sistemas de 400V a 6,6kV, pruebas de inyección MT 1–36kV. Resultados: 100% de conformidad VDE, +10% de eficiencia operativa, 98% de fiabilidad HART.", roles:["Técnico de Automatización","Ingeniero de IT Industrial","Ingeniero de Producción","Responsable de Mantenimiento Mecánico"]},
+    {t:"El operador de sala de control obsesionado con la fiabilidad", d:"Técnico de sala de control en Univers Acier: operación 24/7 de DCS/HMI en una línea de producción de acero, -25% en tiempo de respuesta a alarmas, 99% de disponibilidad de equipos. En ACTEMIUM, mis inspecciones P&ID/PFD redujeron las paradas en un 15%.", roles:["Ingeniero de Fiabilidad","Supervisor de Proceso","Gerente de Proceso","Responsable de Producción"]},
+    {t:"El gerente de Riesgos y Calidad alineado con sus estándares", d:"Objetivo: EFQM, CMMI nivel 5, IEC 62443. Certificado en Microsoft Azure Security y Ciberseguridad Cisco, con dominio de PowerShell y filtrado DNS de Cloudflare (-90% de amenazas). Compromiso: certificación de Inspector de Calidad de Soldadura Nivel 2 en 3 meses.", roles:["Gerente de Risk Management","Ingeniero de Calidad","Responsable de Seguridad","Inspector de Calidad de Soldadura N2"]},
+    {t:"El líder de proyectos digitales con visión estratégica", d:"Admitido en el MSc en Management Global (Robert Kennedy College, Zúrich). Desarrollador de aplicaciones de IA para la formación en instrumentación industrial, usuario avanzado de Microsoft Copilot (+85% de ganancia de eficiencia).", roles:["Jefe de Proyectos ERP","Gerente de Proceso"]}
+  ],
+  hWhy:"Por qué Maghreb Steel",
+  why:["Porque reciclan 420.892 toneladas de chatarra al año. Porque están entre los productores de acero plano con la huella de carbono más baja del mundo. Porque eligieron la energía eólica. Mi trayectoria sigue la misma lógica: rendimiento, sostenibilidad, innovación."],
+  stats:[["420.892 t","chatarra reciclada / año"],["57%","electricidad eólica"],["10×","huella de carbono menor"],["4 años","experiencia en campo"],["10","certificaciones internacionales"]],
+  hPlan:"Lo que propongo en los primeros 90 días",
+  plan:[["Mes 1","Auditoría de paradas no planificadas y mapeo de riesgos OT / ciberseguridad en las líneas de DRI, laminación en caliente y galvanizado."],["Mes 2","Implementación de un plan de fiabilidad específico (-15% de paradas) y una prueba de concepto de IA para la detección de defectos de calidad en tiempo real."],["Mes 3","Formación de dos equipos de turno en las mejores prácticas de IEC 62443 y optimización de HMI para reducir la carga cognitiva de los operadores."]],
+  hClosing:"No busco un empleo",
+  closing:["Tengo 26 años, 4 años de experiencia en campo, 10 certificaciones internacionales y un reconocimiento IHK alemán obtenido tras 2 años de negociación con las autoridades. No soy un recién graduado: soy un profesional certificado en Europa, listo para tomar el relevo donde otros se detuvieron.","En el acero, cada segundo de parada cuesta miles de dirhams. Cada defecto de calidad cuesta un cliente. Cada brecha cibernética cuesta una reputación. Vengo a ustedes para que eso no ocurra.","<span class='em'>El acero sostenible necesita personas sostenibles. Estoy listo.</span>"],
+  hRoles:"13 puestos objetivo",
+  roles:["Ingeniero de Fiabilidad","Responsable de Producción","Gerente de Proceso","Responsable de Mantenimiento Mecánico","Gerente de Risk Management","Técnico de Automatización","Supervisor de Proceso","Ingeniero de Calidad","Inspector de Calidad de Soldadura N2","Ingeniero de IT Industrial","Jefe de Proyectos ERP","Responsable de Seguridad","Ingeniero de Producción"],
+  enc:"Adjuntos: CV + Certificados IHK-Fosa + Azure + Cisco + Certificado MSc Management Global",
+  hContact:"Contacto"
+},
+ar:{
+  dir:"rtl",
+  eyebrow:"ترشيح — مغرب ستيل",
+  subtitle:"فني إلكتروني لتقنية الأتمتة — معتمد من غرفة IHK-Fosa نورمبرغ",
+  tagline:"ملف مهني هجين يجمع بين التشغيل والتقنية والإدارة، مصمم للثورة الصناعية الرابعة.",
+  hProfile:"ترشيح استراتيجي",
+  profile:["مغرب ستيل ليست مجرد منتج للصلب. إنها محرك التصنيع في المغرب. مصنعكم الكهربائي المشغَّل بنسبة 57% بطاقة الرياح، وبصمتكم الكربونية الأقل بعشر مرات من الأفران العالية، وطموحكم في بناء بنية تحتية حديثة للمملكة، كلها تمثل بالضبط نموذج التميز الصناعي الذي أريد المساهمة فيه."],
+  who:"من أنا؟",
+  whoText:"ملف مهني هجين يجمع بين التشغيل والتقنية والإدارة، مصمم للثورة الصناعية الرابعة، قادر على خدمة مهام الإنتاج والموثوقية والجودة والأمن السيبراني والتحول الرقمي في آن واحد.",
+  hPillars:"أربع نقاط قوة، ثلاثة عشر منصبًا",
+  pillars:[
+    {t:"فني الأتمتة المعتمد في قلب الإنتاج", d:"حاصل على شهادة IHK-Fosa (غرفة نورمبرغ) كفني إلكتروني لتقنية الأتمتة، بخبرة ميدانية لدى مجموعة OCP و TAQA Maroc و STMicroelectronics و SNEP. لدى ACTEMIUM جرف الأصفر: تشغيل محطات التوليد المشترك للطاقة، أنظمة من 400 فولت إلى 6.6 كيلوفولت، اختبارات الحقن للجهد المتوسط 1–36 كيلوفولت. النتائج: مطابقة 100% لمعايير VDE، وزيادة 10% في الكفاءة التشغيلية، وموثوقية 98% عبر بروتوكول HART.", roles:["فني أتمتة","مهندس تقنية معلومات صناعية","مهندس إنتاج","مسؤول الصيانة الميكانيكية"]},
+    {t:"مشغّل غرفة التحكم الذي يولي الموثوقية أولوية قصوى", d:"فني غرفة تحكم لدى Univers Acier: تشغيل أنظمة DCS/HMI على مدار الساعة على خط إنتاج الصلب، وتقليص زمن الاستجابة للتنبيهات بنسبة 25%، وتوافر معدات بنسبة 99%. لدى ACTEMIUM، ساهمت عمليات فحص P&ID/PFD في خفض أوقات التوقف بنسبة 15%.", roles:["مهندس موثوقية","مشرف عمليات","مدير عمليات","مسؤول إنتاج"]},
+    {t:"مدير المخاطر والجودة المتوافق مع معاييركم", d:"الهدف: نموذج EFQM، مستوى CMMI الخامس، معيار IEC 62443. حاصل على شهادات Microsoft Azure Security وأمن Cisco السيبراني، ومتمكن من PowerShell وتصفية DNS عبر Cloudflare (تقليص التهديدات بنسبة 90%). التزام: الحصول على شهادة مفتش جودة اللحام من المستوى الثاني خلال 3 أشهر.", roles:["مدير إدارة المخاطر","مهندس جودة","مسؤول السلامة","مفتش جودة لحام المستوى الثاني"]},
+    {t:"قائد المشاريع الرقمية صاحب الرؤية الاستراتيجية", d:"مقبول في ماجستير الإدارة العالمية (كلية روبرت كينيدي، زيورخ). مطوّر تطبيقات ذكاء اصطناعي للتدريب على الأجهزة الصناعية، ومستخدم متمرّس لـ Microsoft Copilot (زيادة كفاءة بنسبة 85%).", roles:["قائد مشاريع ERP","مدير عمليات"]}
+  ],
+  hWhy:"لماذا مغرب ستيل",
+  why:["لأنكم تعيدون تدوير 420,892 طنًا من الخردة سنويًا. ولأنكم من بين منتجي الصلب المسطح الأقل بصمة كربونية في العالم. ولأنكم اخترتم طاقة الرياح. مساري يتبع المنطق نفسه: الأداء، الاستدامة، الابتكار."],
+  stats:[["420,892 طن","خردة معاد تدويرها / سنويًا"],["57%","كهرباء من طاقة الرياح"],["10×","بصمة كربونية أقل"],["4 سنوات","خبرة ميدانية"],["10","شهادات دولية"]],
+  hPlan:"ما أقترحه خلال أول 90 يومًا",
+  plan:[["الشهر 1","تدقيق أوقات التوقف غير المخطط لها ورسم خريطة مخاطر التشغيل والأمن السيبراني على خطوط الاختزال المباشر والدرفلة الساخنة والتغليف بالزنك."],["الشهر 2","نشر خطة موثوقية مستهدفة (خفض التوقف بنسبة 15%) ونموذج أولي للذكاء الاصطناعي لكشف عيوب الجودة في الوقت الفعلي."],["الشهر 3","تدريب فريقين من فرق الورديات على أفضل ممارسات IEC 62443 وتحسين واجهات التحكم لتقليل العبء الذهني على المشغّلين."]],
+  hClosing:"أنا لا أبحث عن وظيفة",
+  closing:["عمري 26 عامًا، ولدي 4 سنوات من الخبرة الميدانية، و10 شهادات دولية، واعتراف ألماني من IHK حصلت عليه بعد سنتين من التفاوض مع السلطات. أنا لست خريجًا حديثًا: أنا محترف معتمد أوروبيًا، جاهز لمتابعة المسيرة من حيث توقف آخرون.","في صناعة الصلب، كل ثانية توقف تكلف آلاف الدراهم. كل عيب جودة يكلف عميلًا. كل ثغرة سيبرانية تكلف سمعة. أنا هنا حتى لا يحدث ذلك.","<span class='em'>الصلب المستدام يحتاج إلى أشخاص مستدامين. أنا جاهز.</span>"],
+  hRoles:"13 منصبًا مستهدفًا",
+  roles:["مهندس موثوقية","مسؤول إنتاج","مدير عمليات","مسؤول الصيانة الميكانيكية","مدير إدارة المخاطر","فني أتمتة","مشرف عمليات","مهندس جودة","مفتش جودة لحام المستوى الثاني","مهندس تقنية معلومات صناعية","قائد مشاريع ERP","مسؤول السلامة","مهندس إنتاج"],
+  enc:"المرفقات: السيرة الذاتية + شهادات IHK-Fosa + Azure + Cisco + شهادة ماجستير الإدارة العالمية",
+  hContact:"للتواصل"
+}
+};
+
+function el(tag, cls, html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!==undefined) e.innerHTML=html; return e; }
+
+function render(lang){
+  const d = DATA[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = d.dir;
+
+  document.querySelectorAll('.langbtn').forEach(b=>b.classList.toggle('active', b.dataset.lang===lang));
+
+  // subnav
+  const subnav = document.getElementById('subnav');
+  subnav.innerHTML = '';
+  NAV[lang].forEach((label,i)=>{
+    const a = el('a', null, label);
+    a.href = ANCHORS[i];
+    subnav.appendChild(a);
+  });
+
+  // hero
+  const hero = document.getElementById('hero-text');
+  hero.innerHTML = `
+    <div class="eyebrow">${d.eyebrow}</div>
+    <h1 class="name">Rida<br>Hamada</h1>
+    <p class="subtitle">${d.subtitle}</p>
+    <p class="tagline">${d.tagline}</p>
+    <div class="meta-row">
+      <span>Casablanca, Maroc</span>
+      <span>+212 653 245 840</span>
+      <span><a href="mailto:Hamada.rida.321@outlook.com">Hamada.rida.321@outlook.com</a></span>
+    </div>`;
+
+  document.getElementById('h-profile').textContent = d.hProfile;
+  document.getElementById('profile-text').innerHTML =
+    d.profile.map(p=>`<p>${p}</p>`).join('') +
+    `<h3 class="who">${d.who}</h3><p>${d.whoText}</p>`;
+
+  document.getElementById('h-pillars').textContent = d.hPillars;
+  const pillars = document.getElementById('pillars');
+  pillars.innerHTML = '';
+  d.pillars.forEach((p,i)=>{
+    const card = el('div','pillar');
+    card.dataset.n = String(i+1).padStart(2,'0');
+    card.innerHTML = `<div class="pillar-inner">
+      <h4>${p.t}</h4>
+      <p>${p.d}</p>
+      <div class="roles">${p.roles.map(r=>`<span>${r}</span>`).join('')}</div>
+    </div>`;
+    pillars.appendChild(card);
+  });
+
+  document.getElementById('h-why').textContent = d.hWhy;
+  document.getElementById('why-text').innerHTML = d.why.map(p=>`<p>${p}</p>`).join('');
+  const stats = document.getElementById('stats');
+  stats.innerHTML = '';
+  d.stats.forEach(s=>{
+    stats.appendChild(el('div','stat', `<div class="big">${s[0]}</div><div class="lab">${s[1]}</div>`));
+  });
+
+  document.getElementById('h-plan').textContent = d.hPlan;
+  const timeline = document.getElementById('timeline');
+  timeline.innerHTML = '';
+  d.plan.forEach(m=>{
+    timeline.appendChild(el('div','tl-row', `<div class="tl-month">${m[0]}</div><div class="tl-text">${m[1]}</div>`));
+  });
+
+  document.getElementById('h-closing').textContent = d.hClosing;
+  document.getElementById('closing-text').innerHTML = d.closing.map(p=>`<p>${p}</p>`).join('');
+
+  document.getElementById('h-roles').textContent = d.hRoles;
+  const fr = document.getElementById('foot-roles');
+  fr.innerHTML = '';
+  d.roles.forEach(r=> fr.appendChild(el('span',null,r)));
+  document.getElementById('enc').textContent = d.enc;
+  document.getElementById('h-contact').textContent = d.hContact;
+
+  localStorage.setItem('rh-lang', lang);
+}
+
+document.getElementById('langbar').addEventListener('click', e=>{
+  const btn = e.target.closest('.langbtn');
+  if(!btn) return;
+  render(btn.dataset.lang);
+});
+
+const browserLang = (navigator.language || 'fr').slice(0,2);
+const supported = Object.keys(DATA);
+const initial = localStorage.getItem('rh-lang') || (supported.includes(browserLang) ? browserLang : 'fr');
+render(initial);
+</script>
+</body>
+</html>
